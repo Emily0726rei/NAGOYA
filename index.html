@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 名古屋・高山・上高地 全方位旅行秘書</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 隱藏滾動條但保持功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 打包打勾動畫效果 */
+        .strike-through:checked + span {
+            text-decoration: line-through;
+            color: #94a3b8;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased" onload="initApp()">
+
+    <!-- HEADER & COVER BANNER -->
+    <header class="bg-gradient-to-r from-brand-800 via-brand-700 to-emerald-800 text-white shadow-md relative overflow-hidden flex-shrink-0">
+        <!-- 裝飾背景泡泡 -->
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            明天出發！2026/6/30 - 7/5
+                        </span>
+                        <span class="text-xs text-brand-200">6 天 5 夜家族之旅</span>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">名古屋・高山・上高地</h1>
+                    <p class="text-brand-100 text-xs md:text-sm mt-1 font-light">全方位家庭旅行秘書 • 避坑、防鐵腿、算帳、打包一次搞定</p>
+                </div>
+                
+                <!-- 快捷功能開關：導遊大實話 -->
+                <div class="flex items-center justify-between md:justify-end bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10 gap-3">
+                    <div class="flex flex-col pr-2">
+                        <span class="text-xs font-semibold text-amber-300 flex items-center gap-1">
+                            ⚠️ 導遊「大實話」開關
+                        </span>
+                        <span class="text-[10px] text-slate-300">毫不客氣的極機密避坑忠告</span>
+                    </div>
+                    <button id="guideTruthToggle" onclick="toggleGuideTruth()" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-amber-500">
+                        <span id="toggleKnob" class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN NAVIGATION TABS -->
+    <div class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm flex-shrink-0">
+        <div class="max-w-7xl mx-auto px-2 sm:px-4">
+            <nav class="flex space-x-1 md:space-x-4 overflow-x-auto no-scrollbar py-2" aria-label="Tabs">
+                <button onclick="switchTab('itinerary')" id="tab-itinerary" class="tab-btn active-tab flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200 whitespace-nowrap bg-brand-50 text-brand-700">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                    互動行程表
+                </button>
+                <button onclick="switchTab('shopping')" id="tab-shopping" class="tab-btn flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                    7/3 購物清單
+                </button>
+                <button onclick="switchTab('checklist')" id="tab-checklist" class="tab-btn flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                    行李打包清單
+                </button>
+                <button onclick="switchTab('budget')" id="tab-budget" class="tab-btn flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    公積金分帳計算器
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow overflow-y-auto bg-slate-100 p-4 sm:p-6 lg:p-8">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- 自製無 alert 通知框 -->
+            <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-2 transform transition-all duration-300 opacity-0 pointer-events-none scale-95">
+                <span id="toast-icon">ℹ️</span>
+                <span id="toast-msg" class="text-sm font-medium"></span>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- TAB 1: 互動行程表 (ITINERARY) -->
+            <!-- ========================================== -->
+            <section id="content-itinerary" class="tab-content block">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- 左側/上方：天數切換器 -->
+                    <div class="lg:col-span-1 space-y-2">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">天數快速切換</h3>
+                            <div class="grid grid-cols-3 lg:grid-cols-1 gap-2" id="day-selector-container">
+                                <!-- 由 JS 動態繪製天數按鈕 -->
+                            </div>
+                        </div>
+                        
+                        <!-- 快速今日概覽小卡 -->
+                        <div class="hidden lg:block bg-gradient-to-br from-emerald-50 to-brand-50 p-4 rounded-2xl border border-emerald-100">
+                            <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2">💡 導遊碎碎念功能</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                點擊右上方「導遊大實話」開關，可以動態顯示或隱藏每天的「防腰酸背痛」、「排隊生存指南」等極機密防雷建議喔！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 右側：行程詳細內容與地圖導航 -->
+                    <div class="lg:col-span-3">
+                        <div id="itinerary-detail" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 min-h-[400px] transition-all duration-300">
+                            <!-- 由 JS 動態渲染當天行程 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 2: 7/3 購物清單 (SHOPPING) -->
+            <!-- ========================================== -->
+            <section id="content-shopping" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- 左側：預算看板與新增商品 -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <!-- 預算總覽小卡 -->
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 relative overflow-hidden">
+                            <div class="absolute right-0 top-0 translate-x-4 -translate-y-4 text-emerald-100 pointer-events-none">
+                                <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-4">💰 購物即時預算看板</h3>
+                            
+                            <div class="mb-4">
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">自訂口袋購物總現金 (JPY)</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <input type="number" id="shopping-total-cash" onchange="updateShoppingBudgets()" class="w-full pl-3 pr-12 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-bold text-slate-700" value="100000">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                        <span class="text-slate-500 text-xs font-semibold">日圓</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 pt-2 border-t border-slate-100">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-medium text-slate-500">計畫總花費：</span>
+                                    <span id="shop-planned-cost" class="text-sm font-bold text-slate-700">¥0</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-medium text-slate-500">已採購金額 (勾選者)：</span>
+                                    <span id="shop-purchased-cost" class="text-sm font-bold text-emerald-600">¥0</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-2 border-t border-dashed border-slate-200">
+                                    <span class="text-xs font-bold text-slate-900">錢包餘額預估：</span>
+                                    <span id="shop-remaining-cash" class="text-base font-extrabold text-brand-600">¥0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 新增代購/必買商品表單 -->
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                            <h3 class="text-md font-bold text-slate-900 mb-4">➕ 新增代購/必買物品</h3>
+                            <form id="shopping-form" onsubmit="addShoppingItem(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">物品名稱 *</label>
+                                    <input type="text" id="shop-item-name" required placeholder="例如：合利他命 EX Plus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">預估單價 (JPY)</label>
+                                        <input type="number" id="shop-item-price" required min="0" value="5000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">購買數量</label>
+                                        <input type="number" id="shop-item-qty" required min="1" value="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">分類標籤</label>
+                                    <select id="shop-item-category" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                        <option value="藥妝">💄 藥妝</option>
+                                        <option value="動漫公仔">🧸 動漫公仔</option>
+                                        <option value="伴手禮">🎁 伴手禮</option>
+                                        <option value="美食餐點">🍛 美食餐點</option>
+                                        <option value="其他">📦 其他</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="w-full bg-brand-600 text-white font-medium text-sm py-2.5 rounded-xl hover:bg-brand-700 active:scale-95 transition-all shadow-md mt-2 flex items-center justify-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                    加入購物清單
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- 右側：購物清單表格 -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold text-slate-900">🛍️ 我的 7/3 大血拼清單</h3>
+                                <button onclick="resetShoppingList()" class="text-xs text-red-500 hover:text-red-700 flex items-center gap-1 transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                    重置清單
+                                </button>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-slate-200 text-left">
+                                    <thead>
+                                        <tr class="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+                                            <th class="px-4 py-3 text-center w-12">採購</th>
+                                            <th class="px-4 py-3">物品與類別</th>
+                                            <th class="px-4 py-3 text-right">預估單價</th>
+                                            <th class="px-4 py-3 text-center">數量</th>
+                                            <th class="px-4 py-3 text-right">小計</th>
+                                            <th class="px-4 py-3 text-center w-12">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="shopping-list-tbody" class="divide-y divide-slate-100 text-sm">
+                                        <!-- JS 動態生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 3: 行李打包清單 (CHECKLIST) -->
+            <!-- ========================================== -->
+            <section id="content-checklist" class="tab-content hidden">
+                <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                                🧳 家族行李打包清單
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">出發前一件件打勾確認，確保行程關鍵裝備不遺漏！</p>
+                        </div>
+                        
+                        <!-- 進度百分比看板 -->
+                        <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-100">
+                            <div class="relative w-12 h-12 flex items-center justify-center">
+                                <svg class="w-full h-full transform -rotate-90">
+                                    <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="4" class="text-slate-200" fill="transparent" />
+                                    <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="4" class="text-brand-500 transition-all duration-500" fill="transparent" stroke-dasharray="125.6" id="checklist-circle-progress" />
+                                </svg>
+                                <span class="absolute text-xs font-bold text-brand-700" id="checklist-progress-pct">0%</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">打包進度</span>
+                                <span class="text-sm font-extrabold text-slate-700" id="checklist-progress-text">0 / 0 已打包</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 新增打包項目 -->
+                    <form onsubmit="addChecklistItem(event)" class="flex gap-2 mb-6">
+                        <input type="text" id="checklist-new-input" required placeholder="例如：感冒藥、特定充電線、保暖襪..." class="flex-grow px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition-all flex items-center gap-1 active:scale-95 shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            新增
+                        </button>
+                    </form>
+
+                    <!-- 打包項目列表 -->
+                    <div id="checklist-container" class="space-y-2.5">
+                        <!-- JS 動態生成 -->
+                    </div>
+
+                    <div class="mt-8 flex justify-between items-center pt-4 border-t border-slate-100">
+                        <button onclick="resetChecklist()" class="text-xs text-red-500 hover:text-red-700 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            恢復預設清單
+                        </button>
+                        <span class="text-xs text-emerald-600 font-medium flex items-center gap-1">
+                            ✅ 日本插座與台灣相同，不需轉接頭喔！
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 4: 公積金分帳計算器 (BUDGET) -->
+            <!-- ========================================== -->
+            <section id="content-budget" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- 左側：家庭成員管理 & 墊款登入 -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <!-- 成員管理卡 -->
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-md font-bold text-slate-900">👥 旅行成員 (分攤人數)</h3>
+                                <div class="flex items-center gap-1 bg-slate-100 rounded-lg p-0.5">
+                                    <button onclick="changeMemberCount(-1)" class="w-7 h-7 flex items-center justify-center font-bold text-slate-600 hover:bg-white rounded-md transition-all">-</button>
+                                    <span id="member-count-badge" class="w-8 text-center text-sm font-bold text-slate-800">4</span>
+                                    <button onclick="changeMemberCount(1)" class="w-7 h-7 flex items-center justify-center font-bold text-slate-600 hover:bg-white rounded-md transition-all">+</button>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">輸入參與分帳的成員名稱（例如：爸爸、媽媽、阿明、我），系統將自動精算拆帳：</p>
+                            
+                            <!-- 成員列表 -->
+                            <div id="member-names-container" class="space-y-2">
+                                <!-- JS 動態生成 -->
+                            </div>
+                        </div>
+
+                        <!-- 墊款登入表單 -->
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                            <h3 class="text-md font-bold text-slate-900 mb-4">💴 隨手登入新花費</h3>
+                            <form id="expense-form" onsubmit="addExpense(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">費用說明 *</label>
+                                    <input type="text" id="exp-desc" required placeholder="例如：飛驒特急車票、Mimizuku 居酒屋晚餐" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">代墊金額 (JPY) *</label>
+                                        <input type="number" id="exp-amount" required min="1" placeholder="日幣金額" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">代墊付款人 *</label>
+                                        <select id="exp-payer" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                            <!-- 動態填入成員 -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full bg-emerald-600 text-white font-medium text-sm py-2.5 rounded-xl hover:bg-emerald-700 active:scale-95 transition-all shadow-md mt-2 flex items-center justify-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                    登入這筆帳目
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- 右側：帳目清單與結算報表 -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- 帳目明細 -->
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold text-slate-900">📋 旅行帳目流水帳</h3>
+                                <button onclick="clearExpenses()" class="text-xs text-red-500 hover:text-red-700 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                    清除全部
+                                </button>
+                            </div>
+
+                            <div class="overflow-x-auto max-h-[200px] no-scrollbar border border-slate-100 rounded-xl">
+                                <table class="min-w-full divide-y divide-slate-200 text-left">
+                                    <thead>
+                                        <tr class="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+                                            <th class="px-4 py-2">費用說明</th>
+                                            <th class="px-4 py-2 text-center">付款人</th>
+                                            <th class="px-4 py-2 text-right">代墊金額</th>
+                                            <th class="px-4 py-2 text-center w-12">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="expense-list-tbody" class="divide-y divide-slate-100 text-xs">
+                                        <!-- JS 動態生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 智能自動結算報表 (核心精算器) -->
+                        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white rounded-3xl p-6 shadow-lg relative overflow-hidden">
+                            <!-- 裝飾元素 -->
+                            <div class="absolute right-0 bottom-0 translate-x-12 translate-y-12 text-slate-700/25 pointer-events-none">
+                                <svg class="w-40 h-40" fill="currentColor" viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c0 .83.67 1.5 1.5 1.5h2c.83 0 1.5-.67 1.5-1.5v-3h.5c4.69 0 8.5-3.81 8.5-8.5S20.69 2 16 2h-4.5zm1 14H6.84c.3-.43.5-.94.5-1.5s-.2-1.07-.5-1.5H12.5v3zm3-4H6.84c.3-.43.5-.94.5-1.5s-.2-1.07-.5-1.5H15.5v3zm2.5-4h-11c.28-.43.5-.94.5-1.5s-.22-1.07-.5-1.5H18v3z"/></svg>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-amber-400 mb-4 flex items-center gap-2">
+                                📊 智能公積金結算報表
+                            </h3>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
+                                    <span class="text-[10px] text-slate-400 block uppercase font-semibold">共同基金總支出</span>
+                                    <span id="ledger-total-cost" class="text-xl font-black text-white font-mono">¥0</span>
+                                </div>
+                                <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
+                                    <span class="text-[10px] text-slate-400 block uppercase font-semibold">平均每人應付</span>
+                                    <span id="ledger-avg-cost" class="text-xl font-black text-amber-300 font-mono">¥0</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 relative z-10">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">💡 退補明細 (教大家怎麼最快結清)：</h4>
+                                    <div id="ledger-settlements-container" class="space-y-2 max-h-[160px] overflow-y-auto pr-1">
+                                        <!-- JS 計算出的轉帳方案 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-800 text-slate-400 text-center py-4 text-xs border-t border-slate-700 flex-shrink-0">
+        <p>© 2026 名古屋五天四夜家族行程規劃旅行秘書 | Powered by Google Gemini</p>
+    </footer>
+
+    <script>
+        /* 1. 全域靜態資料數據庫 (Itinerary Data) */
+        const ITINERARY_DATA = {
+            1: {
+                day: "D1",
+                date: "6/30 (二)",
+                title: "啟程 ➔ 中部機場海老拉麵 ➔ 市區入住",
+                spot: "中部國際機場 ➔ 榮商圈 (市區飯店)",
+                time: "下午2:00 飛機抵達",
+                mapQuery: "Chubu Centrair International Airport",
+                transport: [
+                    { type: "飛機", text: "下午 14:00 順利落地名古屋中部國際機場 (NGO)。" },
+                    { type: "名鐵特急", text: "搭乘名鐵特急 (建議多花 450 日圓選指定席 μ-SKY)，一車直達名古屋市區，既舒服又不用怕沒位子。" }
+                ],
+                highlights: [
+                    "【美食開吃】抵達後直奔機場 4 樓「半藏製麵」，來一碗超濃郁的海老(蝦)拉麵暖暖胃！",
+                    "【辦理入住】抵達市區後，直奔飯店辦理 Check-in 並妥善安放全家行李。",
+                    "【夜間散策】晚餐後可沿著久屋大通公園散步，遠眺名古屋電視塔夜景。"
+                ],
+                warnings: "【防餓壞、防鐵腿防雷指南】<br>下飛機辦理完出關大約是傍晚，此時全家人肚子正餓。千萬不要硬撐到市區才吃飯！在機場4樓吃飽喝足最明智。另外，μ-SKY 的特急指定席費用千萬別省，多花 450 日圓能換來長輩與全家人的安心休息與舒適座位，絕對划算！"
+            },
+            2: {
+                day: "D2",
+                date: "7/1 (三)",
+                title: "童話成真 ➔ 吉卜力公園驚奇暢玩全天",
+                spot: "吉卜力公園 (Ghibli Park)",
+                time: "全天暢玩 (配合購買大散步券入場)",
+                mapQuery: "Ghibli Park",
+                transport: [
+                    { type: "地鐵", text: "由名古屋市區搭乘「東山線」至「藤之丘」站，轉乘磁浮列車「Linimo」至「愛・地球博紀念公園」站即達。" }
+                ],
+                highlights: [
+                    "【大散步券】憑預先購入的門票，探訪包含大倉庫、青春之丘、地球屋、魔女之谷與幽靈之里在內的奇幻空間！",
+                    "【童話打卡】實地走入宮崎駿的動畫實景，欣賞極具匠心的建築工藝與細節。"
+                ],
+                warnings: "【排隊生存指南】<br>吉卜力大倉庫是整個園區「唯一有冷氣」的地方，拍照排隊也是最瘋狂的。請記得在包包裡預先放好超商買的飯糰以備肚子餓。建議早上開園先衝「青春之丘」與「地球屋」拍照，下午等人流分流之後，再悠閒地進入大倉庫，這樣玩最省時間！"
+            },
+            3: {
+                day: "D3",
+                date: "7/2 (四)",
+                title: "深入阿爾卑斯 ➔ 飛驒高山木造老街",
+                spot: "特急飛驒號 ➔ 高山老街 ➔ 溫泉旅館",
+                time: "上午 08:00 出發拉車",
+                mapQuery: "Takayama Old Town",
+                transport: [
+                    { type: "JR 特急", text: "由名古屋站搭乘「特急飛驒號 (Hida)」直達高山站。沿途可以欣賞美麗的飛驒川溪谷景色。" }
+                ],
+                highlights: [
+                    "【江戶老街】漫步極具日本古風的江戶時代木造老街 (上三之町)，氣氛拉滿。",
+                    "【頂級飛驒牛】沿街品嚐最具人氣的「飛驒牛握壽司」，烤得香噴噴的牛肉入口即化！",
+                    "【溫泉療癒】傍晚入住預訂的高山溫泉旅館，享受極致的一泊二食、泡溫泉洗淨疲勞。"
+                ],
+                warnings: "【腰酸背痛大忌】<br>今天單程拉車時間長達 2.5 小時。強烈建議全家人帶一個「輕便過夜包」出發去高山泡溫泉就好，請把 28 吋大行李箱直接寄放在名古屋市區原本的飯店！拖著巨大行李在古色古香的高山石板路爬上爬下，會讓長輩一秒翻臉！"
+            },
+            4: {
+                day: "D4",
+                date: "7/3 (五)",
+                title: "市區大買爆作戰 ➔ 榮商圈 ➔ 爐端燒慶功宴",
+                spot: "大須商店街 ➔ 榮商圈 ➔ Mimizuku 爐端燒",
+                time: "下午市區購物 ➔ 19:00 慶功宴",
+                mapQuery: "Osu Shopping Street",
+                transport: [
+                    { type: "地鐵", text: "搭乘名鐵或JR特急返回名古屋市區。市內移動使用名古屋市營地鐵「名城線」或「鶴舞線」。" }
+                ],
+                highlights: [
+                    "【購物聖地】大須商店街：公仔、電玩、動漫周邊天堂。長輩可去隔壁的「大須觀音」參拜或在 Komeda 咖啡休息。",
+                    "【百貨雲集】榮商圈：精品、藥妝、伴手禮一次買齊，今日是大血拼主力日！",
+                    "【圍爐美味】19:00 預約大熱門「Mimizuku (みみずく)」居酒屋，親自體驗道地日式爐端燒，為旅程舉杯慶祝！"
+                ],
+                warnings: "【分組行動與守時原則】<br>如果不逛動漫公仔的長輩，強烈建議直接安排到大須觀音參拜，或去 Komeda 咖啡喝下午茶等候。由於「Mimizuku 居酒屋」是極度熱門的完全預約制，一定要在 18:30 前收兵回飯店放好戰利品，絕不能遲到，遲到預約會直接被取消！"
+            },
+            5: {
+                day: "D5",
+                date: "7/4 (六)",
+                title: "神之故鄉避暑 ➔ 上高地絕景輕健行",
+                spot: "大正池 ➔ 田代池 ➔ 河童橋 (全長 3.5KM)",
+                time: "全天一日遊健行行程",
+                mapQuery: "Kappa Bridge",
+                transport: [
+                    { type: "直達大巴", text: "強烈建議搭乘預先在 Klook 或台灣訂好的名古屋出發一日直達觀光大巴，省去繁雜的轉車麻煩。" }
+                ],
+                highlights: [
+                    "【人間仙境】漫步湛藍乾淨的梓川旁，欣賞巍峨聳立的穗高連峰與燒岳火山景色。",
+                    "【輕鬆步行】平緩好走的步道。從大正池散步經田代池，最終抵達地標河童橋，一邊呼吸極致新鮮的森林芬多精。"
+                ],
+                warnings: "【交通拉車最遠，防寒注意】<br>今天往返拉車時間最長。如果為了省錢自己去倒電車轉巴士，保證長輩會累到在車站直接吵架，一定要預約直達大巴！此外，上高地屬於高海拔避暑勝地，山區常溫約在 15-18 度，請務必隨身穿戴防風、防水外套，避免受涼感冒。"
+            },
+            6: {
+                day: "D6",
+                date: "7/5 (日)",
+                title: "中部機場最後採購 ➔ 觀景台看飛機 ➔ 平安回台",
+                spot: "中部國際機場 ➔ 台灣桃園機場",
+                time: "上午抵達機場 ➔ 下午起飛",
+                mapQuery: "Chubu Centrair International Airport",
+                transport: [
+                    { type: "名鐵特急", text: "由名古屋市區搭乘名鐵特急返回中部國際機場。" }
+                ],
+                highlights: [
+                    "【免稅蝦餅】機場 4 樓「蝦餅之里」直接瘋狂大掃貨，這裡種類最齊全、價格最佛心！",
+                    "【飛機觀景】前往 4 樓超大戶外觀景台，看飛機起降與伊勢灣海景，為六天旅程畫下完美句點。"
+                ],
+                warnings: "【伴手禮不要提手酸】<br>千萬不要一開始就在市區提著大包小包的蝦餅。名古屋最出名的「蝦餅之里」在機場 4 樓就有大型店！買完之後，直接在現場打包封箱，在機場託運櫃檯一起寄行李，優雅、輕鬆又不費力氣！"
+            }
+        };
+
+        /* 2. 預設清單資料庫 (用於初始化與重置) */
+        const DEFAULT_CHECKLIST = [
+            { id: 1, text: "吉卜力門票憑證 (紙本或電子 PDF)", checked: false },
+            { id: 2, text: "上高地專用防寒、防風防水外套", checked: false },
+            { id: 3, text: "好走防滑運動鞋 (嚴禁穿高跟鞋/新鞋)", checked: false },
+            { id: 4, text: "護照、日圓現鈔與信用卡", checked: false },
+            { id: 5, text: "日本上網 SIM 卡 / eSIM 啟用碼", checked: false },
+            { id: 6, text: "行動電源與隨身充電線", checked: false },
+            { id: 7, text: "高山一泊二食過夜用輕便隨身包", checked: false },
+            { id: 8, text: "個人常用藥物 (感冒藥、暈車藥、腸胃藥)", checked: false }
+        ];
+
+        const DEFAULT_SHOPPING_ITEMS = [
+            { id: 1, name: "合利他命 EX Plus 270錠", price: 5500, qty: 2, category: "藥妝", checked: false },
+            { id: 2, name: "大須觀音商圈熱門公仔", price: 8000, qty: 1, category: "動漫公仔", checked: false },
+            { id: 3, name: "「蝦餅之里」綜合大蝦餅", price: 650, qty: 10, category: "伴手禮", checked: false },
+            { id: 4, name: "Mimizuku 爐端燒晚餐預算", price: 6000, qty: 4, category: "美食餐點", checked: false }
+        ];
+
+        /* 3. 狀態變數 */
+        let activeTab = 'itinerary';
+        let selectedDay = 1;
+        let showGuideTruth = true;
+
+        let shoppingItems = [];
+        let checklistItems = [];
+        let members = ["爸爸", "媽媽", "阿明", "我"];
+        let expenses = [];
+
+        /* 4. 初始化 App */
+        function initApp() {
+            // 從 LocalStorage 載入，或使用預設值
+            if (localStorage.getItem('showGuideTruth') !== null) {
+                showGuideTruth = JSON.parse(localStorage.getItem('showGuideTruth'));
+            }
+            if (localStorage.getItem('shoppingItems')) {
+                shoppingItems = JSON.parse(localStorage.getItem('shoppingItems'));
+            } else {
+                shoppingItems = [...DEFAULT_SHOPPING_ITEMS];
+            }
+            if (localStorage.getItem('checklistItems')) {
+                checklistItems = JSON.parse(localStorage.getItem('checklistItems'));
+            } else {
+                checklistItems = [...DEFAULT_CHECKLIST];
+            }
+            if (localStorage.getItem('members')) {
+                members = JSON.parse(localStorage.getItem('members'));
+            }
+            if (localStorage.getItem('expenses')) {
+                expenses = JSON.parse(localStorage.getItem('expenses'));
+            }
+            if (localStorage.getItem('shoppingTotalCash')) {
+                document.getElementById('shopping-total-cash').value = localStorage.getItem('shoppingTotalCash');
+            }
+
+            // 更新開關 UI
+            updateGuideTruthUI();
+            
+            // 繪製各區塊
+            renderDaySelectors();
+            renderItinerary();
+            renderShoppingList();
+            renderChecklist();
+            renderMembers();
+            renderExpenses();
+            updateShoppingBudgets();
+        }
+
+        /* 5. 提示訊息 (無 alert) */
+        function showToast(msg, icon = 'ℹ️') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-icon').innerText = icon;
+            document.getElementById('toast-msg').innerText = msg;
+            
+            toast.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'scale-100');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'scale-100');
+            }, 3000);
+        }
+
+        /* 6. 切換 Tab 頁籤 */
+        function switchTab(tabId) {
+            activeTab = tabId;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-50', 'text-brand-700', 'active-tab');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+            });
+            
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+            activeBtn.classList.add('bg-brand-50', 'text-brand-700', 'active-tab');
+
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`content-${tabId}`).classList.add('block');
+        }
+
+        /* 7. 導遊大實話開關切換 */
+        function toggleGuideTruth() {
+            showGuideTruth = !showGuideTruth;
+            localStorage.setItem('showGuideTruth', JSON.stringify(showGuideTruth));
+            updateGuideTruthUI();
+            renderItinerary();
+            showToast(showGuideTruth ? "已開啟「導遊大實話」防雷警告！" : "已關閉大實話，溫和模式開啟", "💡");
+        }
+
+        function updateGuideTruthUI() {
+            const knob = document.getElementById('toggleKnob');
+            const toggle = document.getElementById('guideTruthToggle');
+            if (showGuideTruth) {
+                knob.classList.add('translate-x-5');
+                toggle.classList.remove('bg-slate-200');
+                toggle.classList.add('bg-amber-500');
+            } else {
+                knob.classList.remove('translate-x-5');
+                toggle.classList.remove('bg-amber-500');
+                toggle.classList.add('bg-slate-300');
+            }
+        }
+
+        /* ========================================== */
+        /* Tab 1: 互動行程表邏輯 */
+        /* ========================================== */
+        function renderDaySelectors() {
+            const container = document.getElementById('day-selector-container');
+            container.innerHTML = '';
+            for (let i = 1; i <= 6; i++) {
+                const dayInfo = ITINERARY_DATA[i];
+                const isSelected = selectedDay === i;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectDay(i);
+                btn.className = `flex flex-col items-center lg:items-start p-3 rounded-xl border transition-all duration-200 ${
+                    isSelected 
+                    ? 'bg-brand-600 border-brand-600 text-white shadow-md scale-[1.02]' 
+                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white hover:border-brand-300'
+                }`;
+                btn.innerHTML = `
+                    <span class="text-xs font-bold opacity-75">${dayInfo.day} - ${dayInfo.date.split(' ')[0]}</span>
+                    <span class="text-sm font-extrabold hidden lg:block mt-1">${dayInfo.title.split(' ➔ ')[0]}</span>
+                `;
+                container.appendChild(btn);
+            }
+        }
+
+        function selectDay(dayNum) {
+            selectedDay = dayNum;
+            renderDaySelectors();
+            renderItinerary();
+        }
+
+        function renderItinerary() {
+            const detailContainer = document.getElementById('itinerary-detail');
+            const data = ITINERARY_DATA[selectedDay];
+            
+            let transportHtml = '';
+            data.transport.forEach(t => {
+                transportHtml += `
+                    <div class="flex items-start gap-2.5">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-brand-100 text-brand-800 shrink-0 mt-0.5">${t.type}</span>
+                        <p class="text-slate-600 text-sm leading-relaxed">${t.text}</p>
+                    </div>
+                `;
+            });
+
+            let highlightsHtml = '';
+            data.highlights.forEach(h => {
+                highlightsHtml += `
+                    <li class="text-sm text-slate-700 flex items-start gap-2 leading-relaxed">
+                        <span class="text-emerald-500 shrink-0 mt-0.5">📌</span>
+                        <span>${h}</span>
+                    </li>
+                `;
+            });
+
+            let warningBoxHtml = '';
+            if (showGuideTruth) {
+                warningBoxHtml = `
+                    <div class="mt-6 p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 text-amber-900 animate-fadeIn">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">💡</span>
+                            <h4 class="text-sm font-black text-amber-800">導遊極機密避坑點 (大實話)</h4>
+                        </div>
+                        <p class="text-xs md:text-sm leading-relaxed text-amber-950 font-medium pl-1">
+                            ${data.warnings}
+                        </p>
+                    </div>
+                `;
+            }
+
+            detailContainer.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-4 mb-5 gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-brand-100 text-brand-800 text-xs font-bold px-2.5 py-1 rounded-full">${data.day} • ${data.date}</span>
+                            <span class="text-xs text-slate-400 font-medium">預定時間：${data.time}</span>
+                        </div>
+                        <h2 class="text-xl md:text-2xl font-black text-slate-900 mt-2">${data.title}</h2>
+                    </div>
+                    
+                    <!-- Google 地圖一鍵導航 -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.mapQuery)}" target="_blank" class="inline-flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-md hover:shadow-lg active:scale-95 shrink-0">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+                        打開 Google 地圖導航
+                    </a>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">🗺️ 移動動線與交通方式</h3>
+                        <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            ${transportHtml}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">🌟 當日行程特色與亮點</h3>
+                        <ul class="space-y-2">
+                            ${highlightsHtml}
+                        </ul>
+                    </div>
+                </div>
+
+                ${warningBoxHtml}
+            `;
+        }
+
+        /* ========================================== */
+        /* Tab 2: 7/3 購物清單邏輯 */
+        /* ========================================== */
+        function saveShopping() {
+            localStorage.setItem('shoppingItems', JSON.stringify(shoppingItems));
+            updateShoppingBudgets();
+        }
+
+        function addShoppingItem(e) {
+            e.preventDefault();
+            const name = document.getElementById('shop-item-name').value;
+            const price = parseInt(document.getElementById('shop-item-price').value) || 0;
+            const qty = parseInt(document.getElementById('shop-item-qty').value) || 1;
+            const category = document.getElementById('shop-item-category').value;
+
+            const newItem = {
+                id: Date.now(),
+                name,
+                price,
+                qty,
+                category,
+                checked: false
+            };
+
+            shoppingItems.push(newItem);
+            saveShopping();
+            renderShoppingList();
+            document.getElementById('shopping-form').reset();
+            document.getElementById('shop-item-category').value = "藥妝"; // 恢復預設
+            showToast(`已將 ${name} 加入購物清單！`, "🛍️");
+        }
+
+        function deleteShoppingItem(id) {
+            shoppingItems = shoppingItems.filter(item => item.id !== id);
+            saveShopping();
+            renderShoppingList();
+            showToast("已刪除購物項目", "🗑️");
+        }
+
+        function toggleShoppingItem(id) {
+            const item = shoppingItems.find(i => i.id === id);
+            if (item) {
+                item.checked = !item.checked;
+                saveShopping();
+                renderShoppingList();
+            }
+        }
+
+        function updateShoppingBudgets() {
+            const totalCashInput = document.getElementById('shopping-total-cash');
+            const totalCash = parseInt(totalCashInput.value) || 0;
+            localStorage.setItem('shoppingTotalCash', totalCash);
+
+            let plannedCost = 0;
+            let purchasedCost = 0;
+
+            shoppingItems.forEach(item => {
+                const subtotal = item.price * item.qty;
+                plannedCost += subtotal;
+                if (item.checked) {
+                    purchasedCost += subtotal;
+                }
+            });
+
+            const remaining = totalCash - purchasedCost;
+
+            document.getElementById('shop-planned-cost').innerText = `¥${plannedCost.toLocaleString()}`;
+            document.getElementById('shop-purchased-cost').innerText = `¥${purchasedCost.toLocaleString()}`;
+            
+            const remainingEl = document.getElementById('shop-remaining-cash');
+            remainingEl.innerText = `¥${remaining.toLocaleString()}`;
+            if (remaining < 0) {
+                remainingEl.className = "text-base font-extrabold text-red-600 animate-pulse";
+            } else {
+                remainingEl.className = "text-base font-extrabold text-brand-600";
+            }
+        }
+
+        function renderShoppingList() {
+            const tbody = document.getElementById('shopping-list-tbody');
+            tbody.innerHTML = '';
+
+            if (shoppingItems.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-slate-400">
+                            現在沒有任何購物項目，快用左側表單加入吧！
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            shoppingItems.forEach(item => {
+                const subtotal = item.price * item.qty;
+                const tr = document.createElement('tr');
+                tr.className = `hover:bg-slate-50 transition-colors ${item.checked ? 'bg-slate-50/70' : ''}`;
+                tr.innerHTML = `
+                    <td class="px-4 py-3 text-center">
+                        <input type="checkbox" onchange="toggleShoppingItem(${item.id})" ${item.checked ? 'checked' : ''} class="w-4.5 h-4.5 text-brand-600 border-slate-300 rounded focus:ring-brand-500">
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="font-bold ${item.checked ? 'line-through text-slate-400' : 'text-slate-800'}">${item.name}</div>
+                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 mt-1">${item.category}</span>
+                    </td>
+                    <td class="px-4 py-3 text-right font-mono text-slate-600">¥${item.price.toLocaleString()}</td>
+                    <td class="px-4 py-3 text-center font-bold text-slate-700">${item.qty}</td>
+                    <td class="px-4 py-3 text-right font-extrabold font-mono text-brand-700">¥${subtotal.toLocaleString()}</td>
+                    <td class="px-4 py-3 text-center">
+                        <button onclick="deleteShoppingItem(${item.id})" class="text-red-400 hover:text-red-600 transition-colors p-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function resetShoppingList() {
+            if (confirm("確定要將購物清單恢復成預設推荐項目嗎？您的自訂項目將會遺失。")) {
+                shoppingItems = [...DEFAULT_SHOPPING_ITEMS];
+                saveShopping();
+                renderShoppingList();
+                showToast("購物清單已恢復預設！", "✨");
+            }
+        }
+
+        /* ========================================== */
+        /* Tab 3: 行李打包清單邏輯 */
+        /* ========================================== */
+        function saveChecklist() {
+            localStorage.setItem('checklistItems', JSON.stringify(checklistItems));
+            updateChecklistProgress();
+        }
+
+        function addChecklistItem(e) {
+            e.preventDefault();
+            const input = document.getElementById('checklist-new-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const newItem = {
+                id: Date.now(),
+                text: text,
+                checked: false
+            };
+
+            checklistItems.push(newItem);
+            saveChecklist();
+            renderChecklist();
+            input.value = '';
+            showToast("成功加入打包項目！", "🧳");
+        }
+
+        function toggleChecklistItem(id) {
+            const item = checklistItems.find(i => i.id === id);
+            if (item) {
+                item.checked = !item.checked;
+                saveChecklist();
+                renderChecklist();
+            }
+        }
+
+        function deleteChecklistItem(id) {
+            checklistItems = checklistItems.filter(item => item.id !== id);
+            saveChecklist();
+            renderChecklist();
+            showToast("已刪除打包項目", "🗑️");
+        }
+
+        function updateChecklistProgress() {
+            const total = checklistItems.length;
+            const checked = checklistItems.filter(item => item.checked).length;
+            
+            const pct = total === 0 ? 0 : Math.round((checked / total) * 100);
+            
+            // 更新進度條 UI
+            document.getElementById('checklist-progress-pct').innerText = `${pct}%`;
+            document.getElementById('checklist-progress-text').innerText = `${checked} / ${total} 已打包`;
+            
+            // 計算圓形 stroke-dashoffset
+            // 圓周周長約為 2 * pi * 20 = 125.6
+            const circle = document.getElementById('checklist-circle-progress');
+            if (circle) {
+                const offset = 125.6 - (125.6 * pct) / 100;
+                circle.style.strokeDashoffset = offset;
+            }
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+
+            if (checklistItems.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-slate-400">
+                        打包清單是空的，輸入上方欄位自訂要帶的物品吧！
+                    </div>
+                `;
+                return;
+            }
+
+            checklistItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `flex items-center justify-between p-3 rounded-2xl border transition-all duration-200 ${
+                    item.checked 
+                    ? 'bg-slate-50 border-slate-200 text-slate-400' 
+                    : 'bg-white border-slate-200 shadow-sm text-slate-700 hover:border-brand-300'
+                }`;
+                itemDiv.innerHTML = `
+                    <label class="flex items-center gap-3 flex-grow cursor-pointer select-none">
+                        <input type="checkbox" onchange="toggleChecklistItem(${item.id})" ${item.checked ? 'checked' : ''} class="strike-through w-5 h-5 text-brand-600 border-slate-300 rounded-lg focus:ring-brand-500">
+                        <span class="text-sm font-semibold transition-all duration-300">${item.text}</span>
+                    </label>
+                    <button onclick="deleteChecklistItem(${item.id})" class="text-slate-400 hover:text-red-500 transition-colors p-1 shrink-0 ml-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
+                `;
+                container.appendChild(itemDiv);
+            });
+
+            updateChecklistProgress();
+        }
+
+        function resetChecklist() {
+            if (confirm("要將打包清單重置回最安全的基本配備嗎？您的個人打包項目將被清空。")) {
+                checklistItems = [...DEFAULT_CHECKLIST];
+                saveChecklist();
+                renderChecklist();
+                showToast("已成功重設為預設打包清單！", "✨");
+            }
+        }
+
+        /* ========================================== */
+        /* Tab 4: 公積金分帳計算器邏輯 */
+        /* ========================================== */
+        function saveBudget() {
+            localStorage.setItem('members', JSON.stringify(members));
+            localStorage.setItem('expenses', JSON.stringify(expenses));
+            calculateSettlement();
+        }
+
+        function changeMemberCount(delta) {
+            let currentCount = members.length;
+            let newCount = currentCount + delta;
+            
+            if (newCount < 1) {
+                showToast("分攤人數最少需要 1 人喔！", "⚠️");
+                return;
+            }
+            if (newCount > 10) {
+                showToast("最高上限設為 10 人！", "⚠️");
+                return;
+            }
+
+            if (delta > 0) {
+                // 新增
+                members.push(`成員 ${newCount}`);
+            } else {
+                // 減少
+                const removed = members.pop();
+                // 把該成員的帳目重新歸屬給「我」或第一個成員，避免報錯
+                expenses.forEach(exp => {
+                    if (exp.payer === removed) {
+                        exp.payer = members[0] || "我";
+                    }
+                });
+            }
+
+            document.getElementById('member-count-badge').innerText = members.length;
+            saveBudget();
+            renderMembers();
+            renderExpenses();
+            updatePayerDropdown();
+        }
+
+        function updateMemberName(index, newName) {
+            const oldName = members[index];
+            const trimmedName = newName.trim();
+            if (!trimmedName) return;
+
+            // 更新費用中的付款人名稱
+            expenses.forEach(exp => {
+                if (exp.payer === oldName) {
+                    exp.payer = trimmedName;
+                }
+            });
+
+            members[index] = trimmedName;
+            saveBudget();
+            renderMembers();
+            renderExpenses();
+            updatePayerDropdown();
+        }
+
+        function updatePayerDropdown() {
+            const select = document.getElementById('exp-payer');
+            select.innerHTML = '';
+            members.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.innerText = m;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderMembers() {
+            const container = document.getElementById('member-names-container');
+            container.innerHTML = '';
+            document.getElementById('member-count-badge').innerText = members.length;
+
+            members.forEach((m, idx) => {
+                const inputDiv = document.createElement('div');
+                inputDiv.className = "flex items-center gap-2";
+                inputDiv.innerHTML = `
+                    <span class="text-xs font-bold text-slate-400 w-5">${idx + 1}.</span>
+                    <input type="text" onchange="updateMemberName(${idx}, this.value)" value="${m}" class="flex-grow px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 font-semibold text-slate-700">
+                `;
+                container.appendChild(inputDiv);
+            });
+
+            updatePayerDropdown();
+        }
+
+        function addExpense(e) {
+            e.preventDefault();
+            const desc = document.getElementById('exp-desc').value.trim();
+            const amount = parseInt(document.getElementById('exp-amount').value) || 0;
+            const payer = document.getElementById('exp-payer').value;
+
+            if (!desc || amount <= 0) return;
+
+            const newExp = {
+                id: Date.now(),
+                desc,
+                amount,
+                payer
+            };
+
+            expenses.push(newExp);
+            saveBudget();
+            renderExpenses();
+            document.getElementById('expense-form').reset();
+            showToast(`已登入: ${desc} ¥${amount.toLocaleString()}`, "💴");
+        }
+
+        function deleteExpense(id) {
+            expenses = expenses.filter(e => e.id !== id);
+            saveBudget();
+            renderExpenses();
+            showToast("已刪除該筆帳目", "🗑️");
+        }
+
+        function clearExpenses() {
+            if (confirm("確定要清空所有旅行帳目嗎？此動作無法復原。")) {
+                expenses = [];
+                saveBudget();
+                renderExpenses();
+                showToast("帳目已全部清空！", "✨");
+            }
+        }
+
+        function renderExpenses() {
+            const tbody = document.getElementById('expense-list-tbody');
+            tbody.innerHTML = '';
+
+            if (expenses.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-4 py-6 text-center text-slate-400">
+                            目前沒有登入任何共同花費。
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            expenses.forEach(e => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors";
+                tr.innerHTML = `
+                    <td class="px-4 py-2 font-medium text-slate-700">${e.desc}</td>
+                    <td class="px-4 py-2 text-center text-slate-600 font-bold">${e.payer}</td>
+                    <td class="px-4 py-2 text-right font-mono font-bold text-brand-600">¥${e.amount.toLocaleString()}</td>
+                    <td class="px-4 py-2 text-center">
+                        <button onclick="deleteExpense(${e.id})" class="text-red-400 hover:text-red-600 p-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        /* 8. 核心精算演算法：計算誰該給誰多少錢 */
+        function calculateSettlement() {
+            const numMembers = members.length;
+            let totalCost = 0;
+            
+            // 初始化每個人的代墊金額
+            let paidMap = {};
+            members.forEach(m => {
+                paidMap[m] = 0;
+            });
+
+            // 計算每人總付款
+            expenses.forEach(exp => {
+                totalCost += exp.amount;
+                if (paidMap[exp.payer] !== undefined) {
+                    paidMap[exp.payer] += exp.amount;
+                } else {
+                    // 若有不一致則初始化 (保險起見)
+                    paidMap[exp.payer] = exp.amount;
+                }
+            });
+
+            const avgCost = numMembers === 0 ? 0 : Math.round(totalCost / numMembers);
+
+            document.getElementById('ledger-total-cost').innerText = `¥${totalCost.toLocaleString()}`;
+            document.getElementById('ledger-avg-cost').innerText = `¥${avgCost.toLocaleString()}`;
+
+            // 計算每個人的淨餘額 (代墊金 - 應付應分攤金)
+            // 淨值為正 = 他人應付給他 (Creditor)
+            // 淨值為負 = 他應付給他人 (Debitor)
+            let balances = [];
+            members.forEach(m => {
+                balances.push({
+                    name: m,
+                    balance: paidMap[m] - avgCost
+                });
+            });
+
+            const settlementsContainer = document.getElementById('ledger-settlements-container');
+            settlementsContainer.innerHTML = '';
+
+            // 如果總花費為 0，直接輸出提示
+            if (totalCost === 0) {
+                settlementsContainer.innerHTML = `
+                    <div class="text-xs text-slate-400 italic text-center py-2">
+                        登入上方代墊費用（如車票、餐費）後，系統將自動算出精簡的轉帳指南！
+                    </div>
+                `;
+                return;
+            }
+
+            // 貪婪拆帳演算
+            let debtors = balances.filter(b => b.balance < 0).sort((a, b) => a.balance - b.balance); // 欠最多錢排前面
+            let creditors = balances.filter(b => b.balance > 0).sort((a, b) => b.balance - a.balance); // 收最多錢排前面
+
+            let transfers = [];
+
+            let i = 0, j = 0;
+            while (i < debtors.length && j < creditors.length) {
+                let debtor = debtors[i];
+                let creditor = creditors[j];
+
+                // debtor 應付金額為正值進行比對
+                let amountToPay = Math.min(-debtor.balance, creditor.balance);
+                
+                if (amountToPay > 0) {
+                    transfers.push({
+                        from: debtor.name,
+                        to: creditor.name,
+                        amount: Math.round(amountToPay)
+                    });
+                }
+
+                debtor.balance += amountToPay;
+                creditor.balance -= amountToPay;
+
+                if (Math.abs(debtor.balance) < 0.1) i++;
+                if (Math.abs(creditor.balance) < 0.1) j++;
+            }
+
+            // 輸出明細
+            if (transfers.length === 0) {
+                settlementsContainer.innerHTML = `
+                    <div class="text-xs text-emerald-300 font-bold bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20 text-center">
+                        🎉 大家帳目剛好完全扯平，不需要轉帳！
+                    </div>
+                `;
+            } else {
+                transfers.forEach(t => {
+                    const row = document.createElement('div');
+                    row.className = "flex items-center justify-between bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-xs md:text-sm";
+                    row.innerHTML = `
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-red-400">${t.from}</span>
+                            <span class="text-slate-400 text-[10px]">應匯款給</span>
+                            <span class="font-bold text-emerald-400">${t.to}</span>
+                        </div>
+                        <div class="font-mono font-black text-amber-300">
+                            ¥${t.amount.toLocaleString()} JPY
+                        </div>
+                    `;
+                    settlementsContainer.appendChild(row);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
